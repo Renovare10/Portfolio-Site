@@ -27,6 +27,7 @@ This repo has no test suite. Run only focused checks locally; CI (`.github/workf
 2. Production: push to `main`. CI runs `./scripts/build-pages.sh dist` and `pages deploy dist --project-name=chadmurchison-portfolio --branch=main`.
 3. Manual preview: same assemble, deploy to a Pages branch other than `main`.
 4. Rollback: redeploy the recorded prior Pages deployment.
+5. If main auto-deploys through CI, never run wrangler pages deploy by hand. Merge, wait for the run, and report the deploy ID from that run's log ('Deployment complete') and the newest production entry in wrangler pages deployment list.
 
 ## Keep current
 Changed layout, commands, or deploy? Update this file and `REPO-MAP.md` in the same commit.
