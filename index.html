@@ -1544,6 +1544,22 @@
 
     init();
   </script>
+  <!-- TEST marker for previews only: hidden on chadmurchison.com / www.chadmurchison.com -->
+  <div id="test-marker" hidden aria-label="Test preview">TEST</div>
+  <style>
+    #test-marker{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:400;pointer-events:none;
+      background:#e8590c;color:#fff;font:700 11px/1 system-ui,-apple-system,sans-serif;letter-spacing:2px;
+      padding:6px 8px 6px 6px;border-radius:0 6px 6px 0;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+    #test-marker[hidden]{display:none}
+  </style>
+  <script>
+    (function () {
+      var h = location.hostname.toLowerCase();
+      if (h !== 'chadmurchison.com' && h !== 'www.chadmurchison.com') {
+        var m = document.getElementById('test-marker'); if (m) m.hidden = false;
+      }
+    })();
+  </script>
   <!-- Experiment (exp/surprise): hidden "Fire toss" playground, tap 火 three times -->
   <script src="assets/surprise.js" defer></script>
 </body>
